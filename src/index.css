@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------
+   Base layer — sets up the two "surfaces" the whole app
+   sits on (light + dark) and sane defaults.
+--------------------------------------------------------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ink-50 text-ink-900 dark:bg-ink-900 dark:text-ink-50;
+    @apply font-sans antialiased;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  /* Visible keyboard focus everywhere — accessibility floor */
+  :focus-visible {
+    @apply outline-none ring-2 ring-amber-500 ring-offset-2 ring-offset-ink-50 dark:ring-offset-ink-900;
+  }
+
+  ::selection {
+    @apply bg-amber-200 text-ink-900;
+  }
+}
+
+@layer components {
+  /* Reusable "card" surface used by the composer and list container */
+  .surface {
+    @apply bg-white dark:bg-ink-800 border border-ink-100 dark:border-ink-700;
+  }
+}
+
+/* Thin, unobtrusive scrollbar for the task list */
+.scroll-thin::-webkit-scrollbar {
+  width: 6px;
+}
+.scroll-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  @apply bg-ink-200 dark:bg-ink-700 rounded-full;
+}
+
+/* Respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
